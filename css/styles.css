@@ -1,0 +1,85 @@
+body *{
+  font-family: 'Open Sans', sans-serif;
+  color: #333; /* Dark gray for better readability */
+}
+
+h1 {
+  font-weight: 900;
+  color: #0056b3; /* A primary brand color for the main title */
+  text-align: center;
+  margin-bottom: 0px;
+}
+
+h2 {
+  font-weight: 600;
+  color: #333;
+  margin-top: 25px;
+}
+
+body {
+  background-color: #f4f4f4; /* Light gray background */
+}
+
+.page {
+  width: 950px; /* Wider canvas to give maps and charts more room */
+  background-color: white;
+  margin: 20px auto; /* Centers the page vertically and horizontally */
+  padding: 50px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Subtle shadow for depth */
+}
+
+.vis-container {
+  width: 100%;
+  margin-top: 20px;
+  /* Centering the Vega-Lite output within its container */
+  display: flex;
+  justify-content: center;
+}
+
+.pure-g {
+  margin-bottom: 30px;
+}
+
+.description {
+  margin-top: 20px;
+}
+
+.description-right{
+  margin-top: 50px;
+  padding-left: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* vertically align with chart */
+}
+
+.description-right-middle{
+  margin-top: 80px;
+  padding-left: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* vertically align with chart */
+}
+
+.description-left {
+  padding-right: 10px;
+}
+
+/* Custom CSS to fix the interactive controls layout */
+.vega-bindings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 35px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  justify-content: center; /* align slider & dropdown to center */
+}
+
+.vega-bindings .vega-bind {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+

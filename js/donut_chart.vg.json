@@ -1,0 +1,90 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Air Pollutant composition in 2021 (normalized across units)",
+  "data": {
+    "url": "data/2021_air_pollution_composition.csv"
+  },
+
+  "transform": [
+    {
+      "calculate": "format(datum.average_concentration, '.2f') + ' ' + datum.unit",
+      "as": "concentration_with_unit"
+    }
+  ],
+
+  "layer": [
+    {
+      "mark": {
+        "type": "arc",
+        "innerRadius": 100,
+        "outerRadius": 160
+      },
+      "encoding": {
+        "theta": {
+          "field": "composition_percentage",
+          "type": "quantitative",
+          "title": "Composition (%)"
+        },
+        "color": {
+          "field": "pollutant_type",
+          "type": "nominal",
+          "title": "Pollutant Type"
+        },
+        "tooltip": [
+          {"field": "pollutant_type", "title": "Pollutant"},
+          {"field": "concentration_with_unit", "type": "nominal", "title": "Concentration"},
+          {"field": "composition_percentage", "title": "Composition (%)", "format": ".1f"}
+        ]
+      }
+    },
+    {
+      
+      "mark": {
+        "type": "text",
+        "radius": 120,
+        "fontSize": 12,
+        "align": "center"
+      },
+      "encoding": {
+        "theta": {"field": "composition_percentage", "type": "quantitative"},
+        "text": {
+          "field": "pollutant_type",
+          "type": "nominal"
+        },
+        "color": {"value": "black"}
+      }
+    },
+    {
+      
+      "mark": {
+        "type": "text",
+        "radius": 140,
+        "fontSize": 11,
+        "align": "center"
+      },
+      "encoding": {
+        "theta": {"field": "composition_percentage", "type": "quantitative"},
+        "text": {
+          "field": "composition_percentage",
+          "type": "quantitative",
+          "format": ".1f"
+        },
+        "color": {"value": "black"}
+      }
+    },
+    {
+      
+      "mark": {
+        "type": "text",
+        "text": "2021 Air Pollutant Composition",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "align": "center",
+        "baseline": "middle"
+      }
+    }
+  ],
+  "view": {"stroke": null},
+  "width": 400,
+  "height": 400
+}

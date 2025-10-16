@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>FIT3179 A2</title>
+  <!-- Import Vega & Vega-Lite (does not have to be from CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@5.20.2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.1.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.17.0"></script>
+
+  <!-- Import pure.css -->
+  <link rel="stylesheet" href="https://unpkg.com/purecss@2.0.3/build/pure-min.css"
+    integrity="sha384-cg6SkqEOCV1NbJoCu11+bm0NvBRc8IYLRGXkmNrqUBfTjmMYwNKPWBTIKyw9mHNJ" crossorigin="anonymous">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Google font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+
+  <!-- CSS file -->
+  <link rel="stylesheet" type="text/css" href="css/styles.css" media="all">
+
+  <!-- Special Character (Pollutant Concentration Unit) Encoding -->
+  <meta charset="UTF-8">
+
+</head>
+  
+<body>
+
+  <div class="page">
+
+    <!-- Section 1: Domain Title and Introduction -->
+    <div class="pure-g">
+      <div class="pure-u-1-1">
+        <h1>DEMOGRAPHIC TRENDS AND PUBLIC HEALTH IN MALAYSIA</h1>
+        <p style="font-size: 1.1em; margin-bottom: 20px;">
+          This visualization explores the fundamental health and demographic stability of Malaysia by integrating data on population, births, and disease prevalence. We investigate geographical variations in birth rates and track the shifting burden of communicable diseases over the last decade.
+        </p>
+      </div>
+    </div>
+
+    <!-- Section 2: Choropleth Map (Full Width) -->
+    <div class="pure-g">
+      <div class="pure-u-1-1">
+        <h2>Birth Rate Across Malaysia (2021)</h2>
+        
+        <div id="choropleth_map" class="vis-container"></div>
+
+        <p class="description" ;>
+          The chropleth map displays the <b>Crude Birth Rate (Births per 1,000 People)</b> across Malaysian states in 2021. It reveals the true prevalence of births after accounting for population size, highlighting critical regional differences in demographic trends.
+        </p>
+      </div>
+    </div>
+    <!-- end pure grid group -->
+
+    <!-- Section 4: Butterfly Chart (Side-by-side layout) -->
+    <div class="pure-g">
+      <!-- Left: Chart -->
+      <div class="pure-u-2-3">
+        <h2>Population Pyramid (2021)</h2>
+        <div id="butterfly_chart" class="vis-container"></div>
+      </div>
+
+      <!-- Right: Description -->
+      <div class="pure-u-1-3">
+        <div class="description description-right">
+          <p>
+            The <b>largest cohorts are males and females aged 10-29</b>, indicating a large youth population that will be entering the workforce and starting families over the next decade.<br>
+            <br>This demographic momentum suggests continued population growth in the near future.<br>
+            <br>There is a noticeable <b>surplus of males compared to females</b>, particularly in the 0-9 and 20-39 age groups.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- end pure grid group -->
+
+    <!-- Section 3: Bubble-Line Chart (Full Width) -->
+    <div class="pure-g">
+      <div class="pure-u-1-1">
+        <h2>Communicable Disease Trends (2011-2021)</h2>
+        
+        <div id="bubble_line_chart" class="vis-container"></div>
+
+        <p class="description">
+          This chart tracks the evolution of disease categories over a decade which allows simultaneous analysis of both risk and scale.<br>
+          <br>It highlights a clear divergence in Malaysia's public health success, with a significant and worsening problem in vector-borne diseases contrasting with the successful control of others.
+          The prevalence (rate) and absolute burden (bubble size) of <b>Vector-borne diseases have dramatically increased, consistently dominating the chart.</b><br>
+          <br>In contrast, <b>Vaccine-preventable diseases show the lowest and most stable rate</b>, demonstrating the high effectiveness of national immunization programs.
+        </p>
+      </div>
+    </div>
+    <!-- end pure grid group -->
+
+    <!-- Section 3: Bubble-Line Chart (Full Width) -->
+    <div class="pure-g">
+      <div class="pure-u-2-3">
+        <h2>Air Pollutant Concentration Trend (2017-2021)</h2>
+        <div id="faceted_line_chart" class="vis-container"></div>
+      </div>
+
+      <!-- Right: Description -->
+      <div class="pure-u-1-3">
+        <div class="description description-right-middle">
+          <p>
+            There is a general <b>positive trend of improving air quality</b> in Malaysia, particularly concerning particulate matter, though some gaseous pollutants remain stable.<br>
+            <br> There has been a <b>significant reduction in the concentration of PM2.5 and PM10 (measured in µg/m³)</b>, which are the most dangerous pollutants for human health.<br>
+            <br>The sharp drop between 2017 and 2018, followed by a fluctuating but overall downward trend, suggests that pollution control measures have been effective.<br>
+            <br>Gaseous pollutants like <b>CO and NO2 (measured in ppm) have remained relatively stable</b>, 
+            indicating consistent but not dramatically improving control over sources like vehicle emissions.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pure-g" style="border-top: 1px solid #ccc;">
+      <div class="pure-u-1-1" style="font-size: 13px; color: #555;">
+        <p>Data sources: Department of Statistics Malaysia (DOSM) via data.gov.my and open.dosm.gov.my | Visualisation by Lim Jia Yi for FIT3179, Monash University.</p>
+      </div>
+    </div>
+
+  </div> 
+
+    <!-- Section 3: Bubble-Line Chart (Full Width) -->
+    <!-- <div class="pure-g">
+      <div class="pure-u-1-1">
+        <h2>Air Pollutant Composition (2021)</h2>
+        
+        <div id="donut_chart" class="vis-container"></div>
+
+        <p class="description">
+          Try donut.
+        </p>
+      </div>
+    </div> -->
+    <!-- end pure grid group -->
+
+    <!-- Section 3: Bubble-Line Chart (Full Width) -->
+    <!-- <div class="pure-g">
+      <div class="pure-u-1-1">
+        <h2>Draft</h2>
+        
+        <div id="draft" class="vis-container"></div>
+
+        <p class="description">
+          Try Draft.
+        </p>
+      </div>
+    </div> -->
+    <!-- end pure grid group -->
+
+
+  <script type="text/javascript">
+    // Define the paths to your JSON files
+    var specChoropleth = "js/choropleth_map.vg.json";
+    var specBubbleLine = "js/bubble_line_chart.vg.json";
+    var specButterflyChart = "js/butterfly_chart.vg.json";
+    var specFacetedLine = "js/faceted_line_chart.vg.json";
+    var specDonutChart = "js/donut_chart.vg.json";
+
+    var specDraft = "js/draft.vg.json";
+
+
+    // Embed the Choropleth Map
+    vegaEmbed('#choropleth_map', specChoropleth, { "actions": false }).catch(console.error);
+
+    // Embed the Bubble-Line Chart
+    vegaEmbed('#bubble_line_chart', specBubbleLine, { "actions": false }).catch(console.error);
+
+    // Embed the Butterfly Chart
+    vegaEmbed('#butterfly_chart', specButterflyChart, { "actions": false }).catch(console.error);
+
+    // Embed the Faceted-Line Chart
+    vegaEmbed('#faceted_line_chart', specFacetedLine, { "actions": false }).catch(console.error);
+
+    // Embed the Donut Chart
+    vegaEmbed('#donut_chart', specDonutChart, { "actions": false }).catch(console.error);
+
+    // Embed the Draft
+    // vegaEmbed('#draft', specDraft, { "actions": false }).catch(console.error);
+
+  </script>
+</body>
+
+</html>
+
+
+
+
+
+
